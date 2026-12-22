@@ -1,0 +1,27 @@
+Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Mathlib revision: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Checking Blocks.lean
+'ATG.Blocks.log_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Blocks.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Blocks.variable_block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Blocks.retained_level_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pressure.lean
+'Pressure.face_eq_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.width_eq_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.pressureCost_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Envelope.lean
+'LevelDuality.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevelDuality.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevelDuality.width_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Duplication.lean
+'Duplication.width_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duplication.width_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Uniqueness.lean
+'Uniqueness.unique_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main.lean
+'ThreeWidths.nome_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeWidths.span_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeWidths.cubic_and_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeTransitions.lean
+'ThreeWidths.all_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+All seven modules checked.

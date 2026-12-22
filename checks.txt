@@ -1,0 +1,28 @@
+Exact finite boxes with free boundary
+  L=2, q=9   Z(critical)=21384   Z(b)=84744
+    A[0..4] = [4104, 2016, 432, 0, 9]
+  L=2, q=49   Z(critical)=9949744   Z(b)=19207216
+  L=2, q=2209   Z(critical)=25914151030944   Z(b)=28359123409056
+  L=3, q=9   Z(critical)=14102318376   Z(b)=1672315843752
+    A[0..12] = [95004072, 139186656, 98979840, 40849344, 10719216, 2186784, 422496, 57888, 12744, 1152, 288, 0, 9]
+  L=3, q=49   Z(critical)=8512145310197872   Z(b)=98182981994721904
+  L=3, q=2209   Z(critical)=1615173560052270821921758374432   Z(b)=2139872430107780823322971484704
+
+Finite critical support using the full Gibbs law
+  L=2, q=9   R*=0.133008507423056   C*=6.828485697485175
+  L=2, q=49   R*=0.082789123125316   C*=11.314233679078176
+  L=2, q=2209   R*=0.010825836010108   C*=22.179943996977175
+  L=3, q=9   R*=0.253450571176617   C*=6.980190063216107
+  L=3, q=49   R*=0.177132573708293   C*=11.329946459010771
+  L=3, q=2209   R*=0.015958288015827   C*=22.166315165344190
+
+Infinite-width numerical checks, 145 working digits
+  Unscaled tail bounds   product < 1.37E-140, theta < 3.30E-175
+  W_9 = 0.599668240313940027385905111295811409396655981   gap 1.40E-144
+  W_49 = 1.561700978821447994940609600383550112543443957   gap 8.00E-144
+  W_2209 = 1.953863019325175170190852008398226036386848181   gap 1.10E-143
+  2XZ^2 = Y(X^2+Y^2)   absolute residual zero at working precision
+  Lucas product for W_9   absolute residual 1.20E-144
+  AGM(X,Y^2/X) = sqrt(5)   absolute residual 1.20E-143
+
+All exact checks passed. All numerical residuals < 1E-105.
