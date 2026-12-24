@@ -1,8 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[expansion=false]{microtype}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\usepackage{amsmath,amssymb,amsthm}
+
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{20,75,118}
 \usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
@@ -34,14 +37,14 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={arithmetic tensor geometry, Potts mo
 \raggedbottom
 \title{Three phase transitions, one cubic\\
 Wire cost and latent heat in arithmetic tensor geometry}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{22 December 2026}
+\author{Ali Reza Motavalli}
+\date{24 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Four parties at the corners of a unit square share a colouring of a second, much larger square lattice. For every pair of adjacent sites of the same colour, two of the parties share one further label. How much wire is needed to produce the resulting tensor when the allowed error is exponentially small in the area?
 
-We determine the cost as a function of the error exponent. We charge the largest branch in a sum of subexponentially many local images of wire products. The approximation may incur both a small Frobenius error and an unrestricted error divisible by a power of two. The converse uses the two-error inequality of OpenAI. A tiling argument gives an exact variational formula for a single growing lattice, including the region of phase coexistence.
+We determine the cost as a function of the error exponent. We charge the largest branch in a sum of subexponentially many local images of wire products. The approximation may incur both a small Frobenius error and an unrestricted error divisible by a power of two. The converse uses the two-error inequality of OpenAI. A tiling argument gives an exact variational formula for a single growing lattice, including the region of phase coexistence. We also settle the more restrictive common-network model: one fixed geometric wire inventory must support every branch, with branch-specific local maps. Its optimum is the sum of two independent level maxima, strictly greater than the branch-dependent optimum for every positive error exponent when $q>4$. The common-network curve detects the transition over a wider range of alphabets.
 
 For $q=a^2$ colours, $a\geq3$ integral, give each extra label $2(a+1)$ values. The cost curve has a straight segment whose horizontal width $W_q$ equals the latent heat per site of the square-lattice Potts model. The units are bits per site for the exponent of the squared relative error and unit coupling for the energy. Thus a geometric approximation problem detects the jump of a thermodynamic derivative.
 
@@ -56,7 +59,7 @@ Any two are algebraically independent over $\Q$, yet
 \]
 This cubic generates all rational polynomial relations among the three. Moreover, the arithmetic--geometric mean of $X$ and $Y^2/X$ is $\sqrt5$.
 
-The companion Lean~4 development checks the duality argument from explicit level bounds, the passage from a pressure to the exact interval, and the algebraic deductions from specified analytic inputs. The tensor and statistical-mechanical inputs are proved or cited in the text. The scope of the formal verification is stated in Section~\ref{sec:checks}.
+The companion Lean~4 development checks the duality argument from explicit level bounds, exact common-inventory routing and strict-gap geometry, the passage from a pressure to both exact contact intervals, and the algebraic deductions from specified analytic inputs. The tensor and statistical-mechanical inputs are proved or cited in the text. The scope of the formal verification is stated in Section~\ref{sec:checks}.
 \end{abstract}
 \noindent\textbf{Keywords:} arithmetic tensor geometry, wire cost, Potts model, latent heat, random-cluster model, theta constants, algebraic independence.\\
 \textbf{MSC 2020:} 15A69, 82B20, 82B26, 33E05, 11J85.
@@ -65,7 +68,7 @@ The companion Lean~4 development checks the duality argument from explicit level
 \subsection{The question}
 A wire of dimension $d$ between two points costs the distance between them times $\log_2 d$. A bit shared by all four corners of a unit square has price two in the Euclidean geometry of the asymptotic spectrum of tensors \cite{Euclid}. A bit shared along one side has price one. We will use the difference between these two prices to measure a discontinuity in a model of interacting spins.
 
-Consider a colouring $\sigma$ of an $L$ by $L$ square lattice. All four parties know the colouring. For every monochromatic edge, two neighbouring parties share a further label. Each colouring indexes a disjoint block of the tensor. Colourings with many matching edges therefore carry more squared norm, although they may be much less numerous. There are two competing ways to make a block expensive. It can contain many colourings, or each colouring can carry many labels. These two quantities enter the squared norm and the wire cost with different coefficients.
+Consider a colouring $\sigma$ of an $L$ by $L$ square lattice, as in the Potts model~\cite{Potts}. All four parties know the colouring. For every monochromatic edge, two neighbouring parties share a further label. Each colouring indexes a disjoint block of the tensor. Colourings with many matching edges therefore carry more squared norm, although they may be much less numerous. There are two competing ways to make a block expensive. It can contain many colourings, or each colouring can carry many labels. These two quantities enter the squared norm and the wire cost with different coefficients.
 
 \begin{quote}\itshape
 If the error must decay exponentially with the area, can the cost of approximating this tensor distinguish the ordered and disordered phases of a spin system?
@@ -103,7 +106,7 @@ All the relations on widths also hold for the latent heats themselves and, in th
 \subsection{Relation to earlier work}
 The exact conversion of a cycle of wires to shared bits follows from the theorem of Vrana and Christandl \cite{VC}. The converse needs a different ingredient. In a sum of many branches, separate rank tests can be passed by different branches. The arithmetic bound of OpenAI \cite[Theorem~1.1]{ATG} controls the most expensive branch even in the presence of two simultaneous errors. We use the written theorem of that preprint.
 
-Feng \cite{Feng} studies the cost of shared information and relative entropy in tensor geometry. Yan and Gan \cite{YanGan} use type projections for approximate slice rank at finite and infinite places. The variational problem in \eqref{eq:main} is also related to the trade-off in asymmetric hypothesis testing \cite{HMO}. Our question concerns the largest geometric cost in a sum of wire restrictions for a single growing lattice, subject to both errors at once.
+Feng \cite{Feng} studies the cost of shared information and relative entropy in tensor geometry. Yan and Gan \cite{YanGan} use type projections for approximate slice rank at finite and infinite places. The variational problem in \eqref{eq:main} is also related to the trade-off in asymmetric hypothesis testing \cite{HMO}. Our question concerns the largest geometric cost in a sum of wire restrictions for a single growing lattice, subject to both errors at once. Related work by Alderliefste and collaborators~\cite{Alderliefste} studies common resource patterns for line automata and congruence tests; our common-square construction for Potts levels gives a different two-dimensional pressure law. Nilsson~\cite{Nilsson} treats simultaneous cut constraints for independent copies at fixed accuracy, including a joint spatial bound; our growing-lattice model has an exponential error threshold, a sum of branch maps and a sharp common inventory construction. Gao~\cite{Gao} develops rank-constrained entrywise arithmetic matrix approximation with denominator and modulus constraints, not the Potts level-pressure envelope.
 
 The critical point for the square lattice is due to Beffara and Duminil-Copin \cite{BDC}. Discontinuity for $q>4$ was proved by Duminil-Copin, Gagnebin, Harel, Manolescu and Tassion \cite{DC}. Their result already shows that the interval has positive length. Only its evaluation uses the exact jump formula.
 
@@ -137,13 +140,13 @@ Fix $R>0$. An admissible sequence gives decompositions
  Z_L\in 2^{-h_L}\Z,\quad G_L\in 2^{k_L}\Z,\quad
  \frac{\|E_L\|_F^2}{\|T_L\|_F^2}\leq 2^{-NR}.
 \end{equation}
-The grid conditions are entrywise, $h_L\geq0$ and $k_L\geq1$ are integers and $h_L/k_L\to0$. The approximant $Z_L$ is a sum of $J_L$ branches with $\log J_L=o(N)$. Let $B_L$ denote the largest branch cost. Define
+The grid conditions are entrywise, $h_L\geq0$ and $k_L\geq1$ are integers and $h_L/k_L\to0$. The approximant $Z_L$ is a sum of $J_L\ge1$ branches with $\log J_L=o(N)$. Let $B_L$ denote the largest branch cost. Define
 \[
                  C_{q,d}(R)=\inf\limsup_{L\to\infty} B_L/N
 \]
 over all such sequences.
 \end{definition}
-Only the sum $Z_L$ must lie on the dyadic grid. The norm of the divisible error $G_L$ is unrestricted. The cost allows different wiring in different branches. Requiring a single common network is a separate problem.
+Only the sum $Z_L$ must lie on the dyadic grid. The norm of the divisible error $G_L$ is unrestricted. The cost allows different wiring in different branches. Section~\ref{sec:common} imposes and solves the stronger common-inventory constraint.
 
 \subsection{The two prices in a block}
 \begin{lemma}\label{lem:block}
@@ -162,7 +165,7 @@ For the converse, the half-perimeters of $S$ and $\{A,B\}$ are $2$ and $1$. Thus
  (\alpha+\beta)\sqrt2\log(M^4H^2)+2\log3
 \end{equation}
 as soon as $\alpha+\beta<1$. A sum is the image of the direct sum under local addition. The ordinary spectral functions are monotone and, before taking logarithms, multiplicative on products and additive on direct sums. Since the outer logarithmic factor on $S$ is $2$, we have
-$\PP(Z_L)\leq B_L+2\log J_L$. Now $\alpha+\beta\to0$ and the right side of \eqref{eq:atg} is $o(N)$, as required.
+$\PP(Z_L)\leq B_L+2\log J_L$. Rearranging the exact inequality (1.1) of the cited theorem (the factor multiplies the entire price difference) gives $\PP(Z_L)\ge w-[(\alpha+\beta)\sqrt2\log(M^4H^2)+2\log3]/(1-\alpha-\beta)$. The subtracted term is $o(N)$ since $\alpha+\beta\to0$ and $\log(MH)=O(N)$. The direct-sum estimate then gives $B_L\ge w-o(N)$, as required.
 \end{proof}
 
 The finite estimate in \eqref{eq:atg} matters here. The target in the lower bound will vary with $L$. To see a second issue, offer four branches, each with a single wire of dimension $MH$ on a different side. Every nontrivial cut crosses some offered wire, and the target has cut rank at most $MH$. Thus for each cut some branch passes that cut's rank test. Nevertheless every branch costs $\log M$ less than $w$. When $\log M$ is proportional to $N$, Lemma~\ref{lem:block} rules out even a subexponential sum of branches of this cost.
@@ -190,7 +193,7 @@ Fix $l$. Place $\lfloor L/l\rfloor^2$ disjoint $l$ by $l$ squares inside the lar
 
 \subsection{Construction and converse}
 \begin{theorem}\label{thm:dual}
-For every $q,d\geq2$ the exact cost is given by \eqref{eq:main}. Moreover it is the supremum of $x w_i+(1-x)w_j$ over all finite levels $i,j$ and $0\leq x\leq1$ such that $x r_i+(1-x)r_j\leq R$.
+For every $q,d\geq2$ and $R>0$ the exact cost is given by \eqref{eq:main}. Moreover it is the supremum of $x w_i+(1-x)w_j$ over all finite levels $i,j$ and $0\leq x\leq1$ such that $x r_i+(1-x)r_j\leq R$.
 \end{theorem}
 \begin{proof}
 Write $C=C_{q,d}(R)$ and $u_t=b(1+t)/(2+t)$. We first show that for every $t\geq0$,
@@ -246,6 +249,78 @@ Let $\mu_u(\sigma)=2^{um(\sigma)}/P_L(u)$. The exact spectral price per site ten
 \]
 Indeed $\psi(z)=p(b(1+z)/2)-zp(b)-(1-z)p(b/2)$ and $z=t/(2+t)$. This is the Hoeffding variational expression for two Gibbs laws, in the orientation displayed. The identity follows by substitution, without invoking a hypothesis-testing theorem for the lattice. For related results on correlated states see \cite{HMO}.
 
+\section{One common square inventory}\label{sec:common}
+The approximation model charges each branch separately and then takes the largest cost. Impose a stronger constraint: for each $L$ every summand must be a local linear image of the same product of wires $W_L$ on the four original square terminals, allowing all six unordered terminal pairs (including the two diagonals) and parallel wires. The dimensions of its wires may depend on $L$, but not on the branch. Charge the cost of this common inventory pattern once. The branch maps, including coordinate projections onto a branch's chosen sector, may differ. This is an algebraic restriction model for a sum of branch images of a common resource; it is neither a literal simultaneous consumption of one physical quantum state nor a requirement that the sum have a single local linear realization. Write $C^{\rm com}_{q,d}(R)$ for the infimum of its limiting maximum cost per site, with all other hypotheses of Definition~\ref{def:cost} unchanged.
+
+Let $K$ be the closed convex hull of the finite level points $(s_i,e_i)$ from Section~3. It is compact, contained in $[0,\log q]\times[0,2]$, and
+$p(u)=\max_K(s+ue)$ for $u\ge0$ by Lemma~\ref{lem:sup}. Put
+\[
+ r(s,e)=p(b)-s-be,\qquad K_R=\{(s,e)\in K:r(s,e)\le R\},
+ \qquad \mathcal S(R)=\max_{K_R}s .
+\]
+The set $K_R$ is nonempty and compact. Any of its points can be approximated by finite mixtures having strictly smaller rate than $R$: first mix by a small positive proportion with a point of rate below $R$ and then approximate by convex combinations of finite levels. Thus the original tiling proof and retained-level upper bound give
+$C_{q,d}(R)=\max_{K_R}(2s+be)$. The maximal mass score $s+be$ on $K_R$ is $p(b)$, since the support face at $b$ is contained in $K_R$.
+
+\begin{theorem}[Common inventory]\label{thm:common}
+For all integers $q,d\ge2$ and every $R>0$,
+\begin{align}
+ C^{\rm com}_{q,d}(R)&=p(b)+\mathcal S(R),\
+ \mathcal S(R)&=\min_{t\ge0}\left\{tR+(1+t)p\left(\frac{bt}{1+t}\right)-t p(b)\right\}.\label{eq:commondual}
+\end{align}
+The minimum in the second line is attained. A fixed square pattern suffices, with asymptotic capacity $p(b)-\mathcal S(R)/2$ on $AB$ and capacity $\mathcal S(R)/2$ on each of the other three sides. Allowing diagonals does not lower the price.
+\end{theorem}
+\begin{proof}[Lower bound]
+For any finite mixture of levels of averaged rate below $R$, the tiling and projection of Theorem~\ref{thm:dual} select exactly $U(M,H)$, with $(\log M)/N\to s$, $(\log H)/N\to be$ and relative Frobenius error $\epsilon_L\to0$. The dyadic and divisible grids and common resource hypothesis are preserved by this coordinate restriction. Across each of the singleton cuts at $A,B$ the flattening rank of $U$ is $MH$, and across each singleton cut at $C,D$ it is $M$. These are actual shared-index product cut ranks; the additional AB index is internal in the latter cuts.
+
+The two-error rank theorem of OpenAI~\cite[Theorem 2.1]{ATG} bounds the rank of the flattened restricted approximation $Z$ from below by
+\[
+ r_{\rm cut}(1-\epsilon_L^2)
+ \frac{k_L-\log(1+\epsilon_L/\sqrt{1-\epsilon_L^2})}{k_L+h_L}.
+\]
+Since $k_L\ge1$, $h_L/k_L\to0$ and $\epsilon_L\to0$, the factor multiplying $r_{\rm cut}$ tends to one. On the other hand, the rank of each projected branch across that cut is at most the product of the crossing wire dimensions in $W_L$, since grouping the local maps gives ordinary matrix multiplication on the two sides. Rank subadditivity bounds the total rank by $J_L$ times that product. Taking logarithms, and using $\log J_L=o(N)$, the normalized incident capacity of the common $W_L$ has liminf at least $s+be$ at $A,B$ and at least $s$ at $C,D$. Extend to all of $K_R$ using the strict-slack finite-mixture approximation described above. Different points may witness these two maxima. Hence the incident capacities have liminf at least $p(b)$ at $A,B$ and at least $\mathcal S(R)$ at $C,D$. Summing counts each wire twice; all edge and diagonal distances are at least one. This proves the stated cost lower bound.
+\end{proof}
+
+\begin{proof}[Common-resource construction]
+Retain the same levels as in Theorem~\ref{thm:dual}. For each retained level write
+$k_i=\lceil\log A_{L,m}\rceil$, $l_i=\lceil\log d^m\rceil$, and put
+$K_L=\max_i k_i$, $T_L'=\max_i(k_i+l_i)$. Their level points lie in $K$ and satisfy $r_i\le R+o(1)$ uniformly, since $p_L(b)\to p(b)$. By compactness,
+$\limsup K_L/N\le\mathcal S(R)$ and $\limsup T_L'/N\le p(b)$. Define nominal integer capacities
+\[
+ A_L=\left\lceil T_L'-K_L/2\right\rceil,\qquad
+ B_L=\lceil K_L/2\rceil .
+\]
+Then $A_L+B_L\ge T_L'$, $2B_L\ge K_L$, and $A_L+3B_L=T_L'+K_L+O(1)$. Buy one product of qubit wires with capacities $A_L+g_N$ on AB and $B_L+g_N$ on every other square side, where the common allowance $g_N=o(N)$ is specified below.
+
+To generate a level with $k=k_i$, $l=l_i$, write $A=A_L$, $B=B_L$. We need $k$ bits on the four-terminal diagonal tensor and $l$ bits on AB. The two inequalities $k+l\le A+B$ and $k\le2B$ suffice, by the following three cases.
+\begin{itemize}
+\item If $l>A$, reserve $A$ direct AB bits and route the remaining $l-A$ along the three-edge path A--D--C--B. At both intermediate vertices the local equality covector sends equal incoming and outgoing labels to one and all other pairs to zero. Hence the unnormalised contraction produces the exact endpoint equality tensor, with coefficient one. Each remaining path capacity is $B-(l-A)\ge k$; fuse $k$ such paths into the all-terminal GHZ tensor by local equality maps.
+\item If $l\le A$ and $2(A-l)\ge k$, reserve the $l$ direct AB bits. Each side has nominal remaining capacity at least $k/2$. Use the uniform four-cycle to obtain $k$ all-terminal bits by the asymptotic subrank theorem~\cite{VC}.
+\item If $l\le A$ and $2a<k$, where $a=A-l$, reserve $l$ direct AB bits. A uniform cycle with nominal $a$ bits on each side yields $2a$ all-terminal bits. The three other sides then supply $k-2a$ bits each for the long spanning path, since $a+(k-2a)=k-a\le B$. Tensor the two outputs.
+\end{itemize}
+All maps in these cases act locally on the original wire factors, and any unused wire is projected onto one fixed basis assignment at its endpoints, giving scalar one. The output with $k,l$ binary labels is restricted to the required sizes $M,H$. Rounding and the exact cycle conversion require at most a common $g_N=o(N)$ excess on each side: the cycle theorem gives $k'/2+o(k')$ copies for $k'$ all-terminal bits, and all requested $k'$ are $O(N)$. For each $\delta>0$ the excess is bounded by $\delta k'+C_\delta$, so the maximum excess over the finitely many possible $k'$ is $o(N)$. There is no additional wire or hidden normalization in the unnormalised equality maps. Each summand uses its own local maps on the same inventory pattern, not physical joint production of all sectors.
+
+Embedding into the original level coordinates and summing, as before, yields an integral approximation with $G_L=0$, at most $2N+1$ branches, and discarded squared mass fraction at most $2^{-NR}$. The common cost per site is at most $p(b)+\mathcal S(R)+o(1)$ in limsup. Apply the incident-capacity lower bounds just proved to this very admissible sequence: the incidences at $A,B$ are $A_L+B_L+2g_N=T_L'+O(1)+2g_N$, and those at $C,D$ are $2B_L+2g_N=K_L+O(1)+2g_N$. Hence $\liminf T_L'/N\ge p(b)$ and $\liminf K_L/N\ge\mathcal S(R)$. Combined with the limsup bounds, these give the stated limits of the individual square capacities.
+\end{proof}
+
+\begin{proof}[Entropy dual]
+Use the elementary separator of Theorem~\ref{thm:dual} with objective $s_i$ in place of $w_i$. In detail let $D$ be the supremum of feasible two-level entropy averages. For $r_i>R>r_j$, mixing to rate $R$ gives
+$(s_i-D)/(r_i-R)\le(D-s_j)/(R-r_j)$. The right side is nonnegative, and at least one low-rate level exists. Taking the supremum of zero and the left sides gives some finite $t\ge0$ with $s_i+t(R-r_i)\le D$ for every level, including levels of rate exactly $R$. Taking the supremum over levels gives $D\ge tR+(1+t)p(bt/(1+t))-tp(b)$. Conversely the same offer bounds any feasible mixture's entropy for any $t\ge0$. The strict-slack approximation gives $\mathcal S(R)=D$, proving the formula and attainment.
+\end{proof}
+
+\begin{corollary}[Strict price of the common pattern]\label{cor:strictcommon}
+If the pressure is strictly convex on $[0,b]$, then $C^{\rm com}_{q,d}(R)>C_{q,d}(R)$ for \emph{every} $R>0$. In particular this holds for every $q>4$ by Lemma~\ref{lem:convex}. If $R\ge\log q+2b$, the gap is explicitly
+\[
+ C^{\rm com}_{q,d}(R)-C_{q,d}(R)=p(0)+p(b)-2p(b/2)>0.
+\]
+\end{corollary}
+\begin{proof}
+Equality could occur only if a maximizer $y=(s_y,e_y)$ of $2s+be$ on $K_R$ simultaneously satisfies $s_y=\mathcal S(R)$ and $s_y+be_y=p(b)$. Let $\delta=\min(b/2,R/4)$ and $c=b-\delta$, so $0<c<b$. Choose a maximizer $z=(s_z,e_z)$ of $s+ce$ on $K$. The two supporting inequalities at $b,c$ give $e_z\le e_y$. Equality would force the same affine support to attain both endpoints and hence contradict strict convexity at their midpoint. Thus $e_z<e_y$. The support at $c$ implies $s_z-s_y\ge c(e_y-e_z)>0$, and
+\[
+ r(z)=p(b)-s_z-be_z\le(b-c)(e_y-e_z)\le2\delta\le R/2.
+\]
+So $z\in K_R$ has larger entropy, a contradiction. For the saturated statement, $r\le p(b)\le\log q+2b$, so $K_R=K$. Maximizing the respective linear scores gives $\mathcal S(R)=p(0)$ and $C(R)=2p(b/2)$; strict convexity yields the displayed difference.
+\end{proof}
+
 \section{Reading a phase transition from the cost}
 \subsection{The full interval of a given slope}
 The choice $d=2(a+1)$ gives unit conversion between width and heat. The phenomenon persists when the alphabet is changed. We give the more general calculation first.
@@ -273,7 +348,7 @@ Then
  \argmax_{R>0}\{C_{q,d}(R)-\tau R\}&=[R_{\min},R_{\max}],\label{eq:face}\\
  \max_{R>0}\{C_{q,d}(R)-\tau R\}&=(2+\tau)p(c)-\tau p(b).\label{eq:dualvalue}
 \end{align}
-At $c=\log(1+\sqrt q)$ this interval has length $(b-c)$ times the latent heat per site. In particular, for $q=a^2$, $d=2(a+1)$, equations \eqref{eq:width} and \eqref{eq:jumpintro} hold.
+At $c=\log_2(1+\sqrt q)$ this interval has length $(b-c)$ times the latent heat per site. In particular, for $q=a^2$, $d=2(a+1)$, equations \eqref{eq:width} and \eqref{eq:jumpintro} hold.
 \end{theorem}
 \begin{proof}
 The parameter $u_t$ in \eqref{eq:offer} ranges over $[b/2,b)$ and takes value $c$ at $t=\tau$. By Theorem~\ref{thm:dual}, $C_{q,d}(R)\leq F_R(\tau)$, with equality exactly when $F_R(t)\geq F_R(\tau)$ for all $t\geq0$. Put $v=(p(b)-p(c)-R)/(b-c)$. The identity
@@ -287,8 +362,27 @@ In the Potts convention with Hamiltonian $-m$, the ordinary inverse temperature 
 
 Thus the pressure is visible directly in the supporting lines of the cost. For fixed $q$, varying $d$ rescales the width by the known factor $\log(d/(1+\sqrt q))$ whenever $1+\sqrt q<d<(1+\sqrt q)^2$. The restriction on $d$ puts the transition strictly inside the range of temperatures probed by \eqref{eq:main}.
 
+\begin{theorem}[Common-network phase interval]\label{thm:commonface}
+Let $q>4$, $0<c<b$, and $\tau_{\rm com}=c/(b-c)$. Set $R_{\min}=p(b)-p(c)-(b-c)p'_+(c)$ and $R_{\max}=p(b)-p(c)-(b-c)p'_-(c)$, extending the same expressions in Theorem~\ref{thm:face} to all $0<c<b$. Then
+\[
+ \argmax_{R>0}\{C^{\rm com}_{q,d}(R)-\tau_{\rm com}R\}
+ =[R_{\min},R_{\max}],
+\]
+with maximum $p(b)+(1+\tau_{\rm com})p(c)-\tau_{\rm com}p(b)$ and width $(b-c)(p'_+(c)-p'_-(c))$.
+\end{theorem}
+\begin{proof}
+Write $u_t=bt/(1+t)$ and $G_R(t)=tR+(1+t)p(u_t)-tp(b)$. The map $t\ge0\mapsto u_t$ covers $[0,b)$ and sends $\tau_{\rm com}$ to $c$. With $v=(p(b)-p(c)-R)/(b-c)$,
+\[
+ G_R(t)-G_R(\tau_{\rm com})
+ =(1+t)\{p(u_t)-p(c)-v(u_t-c)\}.
+\]
+By Theorem~\ref{thm:common}, the upper affine line contacts the common cost exactly when this difference is nonnegative for every $t\ge0$. This is the supporting slope condition $p'_-(c)\le v\le p'_+(c)$, equivalent to the stated interval. Strict convexity gives the same positive lower endpoint as in the earlier proof, so the tilted upper bound is attained. The fixed $p(b)$ simply shifts the height, not the contact interval.
+\end{proof}
+
+In particular the critical point $c=\log_2(1+\sqrt q)$ is visible for every integer $d>1+\sqrt q$ in the common-network model. Unlike the branch-dependent theorem, there is no upper restriction $d<(1+\sqrt q)^2$. For the tuned $d=2(a+1)$ the common slope is $b-1$ (one greater than the branch-dependent slope $b-2$), and the horizontal latent-heat widths and all subsequent theta and cubic relations are identical.
+
 \subsection{The edge-density normalisation}
-We give details to fix the distinction between per-edge and per-site jumps. Write $v=1-2^{-u}$ for $u>0$. Expanding the edge factors gives the Fortuin--Kasteleyn sum
+We give details to fix the distinction between per-edge and per-site jumps. Write $v=1-2^{-u}$ for $u>0$. Expanding the edge factors gives the Fortuin--Kasteleyn sum~\cite{FK}
 \begin{equation}\label{eq:fk}
  P_L(u)=\sum_{F\subseteq E(\Lambda_L)}q^{k(F)}(2^u-1)^{|F|},
 \end{equation}
@@ -344,13 +438,13 @@ For $a=3$, let $\varphi=(1+\sqrt5)/2$. Then $\lambda=2\ln\varphi$ and $2\cosh(n\
 The operation $a\mapsto a^2-2$ sends $2\cosh\lambda$ to $2\cosh(2\lambda)$, so $z_{a^2-2}=z_a^2$. On the number of colours the operation is $q\mapsto(q-2)^2$. Beginning at $a=3$ gives the following three systems. The last column is the rational multiplier that turns each width into $\sqrt5\,\theta_4(z_a)^2$.
 \[
 \begin{array}{rrrrl}
-\toprule
+\hline
  a & q & d & W_q\ \text{(rounded)} & \text{multiplier}\\
-\midrule
+\hline
 3&9&8&0.59966824031394&15/8\\
 7&49&16&1.56170097882145&21/16\\
 47&2209&96&1.95386301932518&329/288\\
-\bottomrule
+\hline
 \end{array}
 \]
 
@@ -391,13 +485,13 @@ Equation \eqref{eq:theta} gives $V_n=\theta_4(z_{a_0}^{2^n})^2$. Apply the same 
 
 The identity separates two effects. Changing the extra alphabet moves the slope and rescales the width. Changing the colour count along the displayed recurrence replaces the nome by its square. The former follows from the two prices of a block, the latter from the integrable square-lattice model.
 
-\paragraph{Two limits of the result.}
-A cost for a single common network could exceed the cost in Definition~\ref{def:cost}. In our construction the four-cycle capacity depends on the number of configurations at the chosen level, while the extra side capacity depends on its number of matches. The maxima of these two quantities need not occur at the same level. Secondly, the proof of the converse selects a block by local coordinate projections. Without the shared configuration at every terminal, that selection can cease to be a local operation. Determining how much of the pressure can still be recovered with only partial access to the configuration remains an open direction.
+\paragraph{A remaining limitation.}
+Theorems~\ref{thm:common} and \ref{thm:commonface} settle the common-inventory version under the stated sum-of-local-images model, but not a single local image representing the whole approximant. Both converses select a block by local coordinate projections. Without the shared configuration at every terminal, that selection can cease to be a local operation. Determining how much pressure information survives with only partial access to the configuration remains an open direction.
 
 \clearpage
 \section{Verification and scope}\label{sec:checks}
 \subsection{What the Lean development establishes}
-The companion files use Lean 4.28.0 and a pinned revision of Mathlib. All seven modules were checked. The listed conclusions use only the standard axioms of propositional extensionality, classical choice and quotient soundness. The following distinctions specify the mathematical content of this check.
+The companion files use Lean 4.28.0 and a pinned revision of Mathlib. The seven original modules and five new modules were freshly checked with strict compilation and native kernel replay. The listed conclusions use only the standard axioms of propositional extensionality, classical choice and quotient soundness. The following distinctions specify the mathematical content of this check.
 
 \begin{enumerate}
 \item \texttt{Blocks.lean} proves the asymptotic lower estimate of Lemma~\ref{lem:block} from the scalar inequality \eqref{eq:atg}, the direct-sum estimate and the growth and error hypotheses. It also proves the finite tilted inequality for a retained level.
@@ -405,19 +499,25 @@ The companion files use Lean 4.28.0 and a pinned revision of Mathlib. All seven 
 \item \texttt{Pressure.lean} proves the full contact interval for $c=b-1$ from this envelope and strict convexity, with one-sided derivatives in Mathlib. It proves positivity of the lower endpoint and identifies the width with the derivative jump.
 \item \texttt{Main.lean} combines these steps with the two identities in \eqref{eq:density} at criticality and the edge jump expressed in theta form. It verifies the change of nome and specialises to the three colour counts. \texttt{Duplication.lean} checks the rational normalisations, elimination of the auxiliary constants and transfer of pairwise independence, given the theta identities and independence as hypotheses.
 \item \texttt{Uniqueness.lean} works in an iterated polynomial ring over $\Q$. It proves the ideal assertion by pseudo-division, using only the cubic and independence of the first pair. The combined theorem is \texttt{ThreeWidths.all\_relations} in \texttt{ThreeTransitions.lean}.
+\item \texttt{CommonRouting.lean} proves exact integer resource assignment (with at most one qubit rounding slack), optimal nominal square capacities, and the singleton-cut lower bound including both diagonals. It does not formalise the quantum or tensor contraction maps.
+\item \texttt{CommonEntropyEnvelope.lean} proves the attained entropy-pressure dual from the pressure as a least upper bound and the actual least upper bound of feasible two-level entropy averages; it does not assume the candidate upper offer.
+\item \texttt{CommonStrictGap.lean} proves the strict cost separation for every positive rate from compact level support, bounded energy and strict convex pressure, supplying the actual entropy and variable-cost extrema.
+\item \texttt{CommonPhaseFace.lean} and \texttt{CommonPhaseAssembly.lean} establish the unrestricted positive-rate contact interval, exact width with one-sided Mathlib derivatives, and the bridge from the attained entropy dual to the common cost (adding the fixed mass value).
+
 \end{enumerate}
 
-The Lean development does not construct the tensors, prove the external tensor theorems, or formalise the counting, tiling and projection proofs of the three level bounds. Strict convexity, infinite-volume statistical mechanics, the analytic theta identities and the input transcendence theorem remain paper arguments or citations. The general slope formula, Lucas product and arithmetic--geometric mean identity are also paper proofs. Thus the kernel checks a conditional chain of deductions, with the inputs visible in the theorem statements.
+The Lean development does not construct the tensors, prove the external tensor theorems, or formalise the counting, tiling and projection proofs of the three level bounds. Strict convexity, infinite-volume statistical mechanics, the analytic theta identities and the input transcendence theorem remain paper arguments or citations. The earlier branch-dependent general slope formula, both actual common-inventory tensor architecture proofs, uniform overhead, Lucas product and arithmetic--geometric mean identity are also paper proofs. Thus the kernel checks a conditional chain of deductions, with the inputs visible in the theorem statements.
 
 \subsection{Reproducible checks}
 The script \texttt{checks.py} compares exact counts in small free squares using colour partitions and the edge expansion \eqref{eq:fk}. It includes a direct enumeration for Example~\ref{ex:count}. A second calculation compares truncated theta series and products and tests the cubic, Lucas product and arithmetic--geometric mean at a tolerance of $10^{-105}$. These tests check the normalisations. The infinite-volume limits and algebraic independence rely on the arguments above.
 
 \paragraph{Availability and disclosure.}
-The source, proofs and logs are available on \href{https://github.com/alirezmota-zo/potts-wire-cost}{GitHub} and in the Zenodo deposit \href{https://doi.org/10.5281/zenodo.25511557}{10.5281/zenodo.25511557}. OpenAI Codex assisted with the research, proof development, formalisation, numerical checks and drafting. This preprint has not been peer reviewed.
+The accompanying source, proofs and logs support this revision of the existing \href{https://github.com/alirezmota-zo/potts-wire-cost}{GitHub} preprint. The former Zenodo deposit was voluntarily withdrawn and is not a current distribution source. The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This preprint has not been peer reviewed.
 
 \clearpage
 \begin{thebibliography}{99}
 \small
+\bibitem{Alderliefste} F. Alderliefste (research coordination), \emph{Layered weighted automata attain the minimum wire cost in arithmetic tensor geometry on a line}, \href{https://hexagonmath.org/2612.04945v1}{hexagon:2612.04945v1}, 20 December 2026.
 \bibitem{Baxter} R. J. Baxter, \href{https://doi.org/10.1088/0022-3719/6/23/005}{Potts model at the critical temperature}, \emph{J. Phys. C: Solid State Phys.} \textbf{6} (1973), L445.
 \bibitem{BDC} V. Beffara and H. Duminil-Copin,
 The self-dual point of the two-dimensional random-cluster model is critical for $q\geq1$,
@@ -431,11 +531,15 @@ Discontinuity of the phase transition for the planar random-cluster and Potts mo
 \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/tachiya_theta.pdf}{Algebraic independence results for the values of the theta-constants and some identities},
 \emph{J. Ramanujan Math. Soc.} \textbf{35} (2020), 71--80.
 \bibitem{Feng} P. Feng, Arithmetic tensor geometry and the cost of sharing information, preprint, \arxiv{2612.21913}, 2026.
-\bibitem{Grimmett} G. Grimmett, \href{https://www.statslab.cam.ac.uk/~grg1000/papers/pw.pdf}{The random-cluster model}, survey, Sections 2--4.
+\bibitem{Grimmett} G. Grimmett, \href{https://www.statslab.cam.ac.uk/~grg1000/papers/pw.pdf}{The random-cluster model}, in F. P. Kelly (ed.), \emph{Probability, Statistics and Optimisation: A Tribute to Peter Whittle}, Wiley, 1994, 49--63, Sections 2--4.
+\bibitem{FK} C. M. Fortuin and P. W. Kasteleyn, \href{https://doi.org/10.1016/0031-8914(72)90045-6}{On the random-cluster model: I. Introduction and relation to other models}, \emph{Physica} \textbf{57} (1972), 536--564.
+\bibitem{Gao} S. Gao, Arithmetic matrix approximation and rank-constrained lifts, preprint, \arxiv{2612.36054}, 2026.
 \bibitem{HMO} F. Hiai, M. Mosonyi and T. Ogawa, Error exponents in hypothesis testing for correlated states on a spin chain, \emph{J. Math. Phys.} \textbf{49} (2008), 032112. \arxiv{0707.2020}.
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/20.5.E4}{Section~20.5, Eq.~20.5.4}, infinite products for theta functions.
 \bibitem{Euclid} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}, OpenAI Math Release preprint, 24 November 2026.
-\bibitem{ATG} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, OpenAI Math Release preprint, 11 December 2026 edition, Theorem~1.1.
+\bibitem{Nilsson} W. Nilsson, \href{https://certxiv.org/abs/certxiv:2612.00078v2}{Simultaneous tensor cuts through logarithmic order}, certxiv:2612.00078v2, 2026.
+\bibitem{Potts} R. B. Potts, \href{https://doi.org/10.1017/S0305004100027419}{Some generalized order-disorder transformations}, \emph{Proc. Cambridge Philos. Soc.} \textbf{48} (1952), 106--109.
+\bibitem{ATG} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, OpenAI Math Release preprint, 11 December 2026 repository edition (manuscript dated 9 December), Theorems~1.1 and 2.1.
 \bibitem{VC} P. Vrana and M. Christandl, Entanglement distillation from Greenberger--Horne--Zeilinger shares, \emph{Comm. Math. Phys.} \textbf{352} (2017), 621--627. \arxiv{1603.03964}.
 \bibitem{YanGan} R. Yan and T. Gan, Approximate slice rank at finite and infinite places, preprint, \arxiv{2612.27001}, 2026.
 \end{thebibliography}

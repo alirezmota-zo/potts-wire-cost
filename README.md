@@ -1,15 +1,18 @@
 # Three phase transitions, one cubic
 
-**Wire cost and latent heat in arithmetic tensor geometry**  
-Ali Reza Motavalli · Independent researcher · 22 December 2026 · v1
+**Wire cost and latent heat in arithmetic tensor geometry**
 
-[Preprint](potts_wire_cost.pdf) · [LaTeX source](potts_wire_cost.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25511557) · [GitHub](https://github.com/alirezmota-zo/potts-wire-cost)
+Ali Reza Motavalli · Independent researcher · 24 December 2026 · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
-## The question
+[Current preprint](potts_wire_cost.pdf) · [LaTeX source](potts_wire_cost.tex) · [Reproducibility archive](potts_wire_cost_supplement.zip) · [Verification scope](verification.txt) · [SHA-256 manifest](SHA256SUMS)
+
+## Main results
 
 Four parties at the corners of a unit square share a colouring of a growing square lattice. Two neighbours share one more label for every monochromatic edge. How much additional wire is needed when the tolerated squared error decays faster?
 
-Theorem 3.2 expresses the optimal largest branch cost as a transform of the Potts pressure. The model permits subexponentially many branches and simultaneous Frobenius and divisibility errors. Theorem 4.2 identifies a straight segment of the cost curve. When each extra label has $2(1+\sqrt q)$ values, its horizontal width $W_q$ equals the latent heat per lattice site at unit coupling.
+Theorem 3.2 determines the exact largest branch cost as a transform of the Potts pressure, permitting subexponentially many branches and simultaneous Frobenius and divisible errors. In the new Theorem 4.1, all branch maps must instead use a common geometric wire inventory. The exact optimum is the pressure at the mass temperature plus the maximum feasible entropy. One fixed square inventory achieves it, and the price of the common pattern is strictly greater for every positive error exponent when q>4. This is an algebraic sum-of-local-images model, not physical concurrent reuse of a quantum resource.
+
+Theorem 5.2 and new Theorem 5.3 identify the full supporting-line contact intervals in both models, with a broader critical alphabet range for the common inventory. When each extra label has 2(1+√q) values, the horizontal interval width W_q equals the latent heat per lattice site at unit coupling.
 
 | Colours | Extra alphabet | Width, rounded |
 | ---: | ---: | ---: |
@@ -17,54 +20,20 @@ Theorem 3.2 expresses the optimal largest branch cost as a transform of the Pott
 | 49 | 16 | 1.56170097882145 |
 | 2209 | 96 | 1.95386301932518 |
 
-Set $X=15W_9/8$, $Y=21W_{49}/16$ and $Z=329W_{2209}/288$. Each pair is algebraically independent over the rationals. Together they obey
+Set X=15W_9/8, Y=21W_49/16 and Z=329W_2209/288. Each pair is algebraically independent over the rationals. Together they obey 2XZ²=Y(X²+Y²), which generates the ideal of all rational polynomial relations among them (Theorem 6.2). The colour count recurrence q→(q−2)² squares the theta nome.
 
-$$2XZ^2=Y(X^2+Y^2).$$
+## Verification and scope
 
-This cubic generates the ideal of all rational polynomial relations among them. The colour counts follow $q\mapsto(q-2)^2$, which squares the nome of the theta constant in the latent heat.
+The pinned Lean 4.28.0 development contains the seven original modules and five new common-inventory modules. All twelve freshly passed strict compilation and native replay, using only standard axioms in the printed checks. The external arithmetic tensor theorem is quoted from its primary source and the finite consequence explicitly checked. The Lean checks cover conditional scalar block bounds, dual separation, contact intervals, theta/independence deductions from explicit inputs, exact integer routing, common entropy dual and strict gap. The actual tensor maps, imported spectral and statistical mechanics results, pressure and tiling arguments, analytic theta identities and input transcendence are written proofs or cited theorems, not all kernel-formalized. See Section 7 and [verification.txt](verification.txt).
 
-## What has been verified
+Run the original finite checks with Python 3.11+ using the standard library: `python3 -I -B checks.py`. Output reproduced the existing checks.txt byte-for-byte. Lean/Lake configuration and proof sources are in lean/, with portable replay and exact fresh logs in the companion archive. With the pinned dependencies already installed, set LEAN_PATH appropriately and run the provided replay. The LaTeX source builds with Tectonic.
 
-This is a preprint. The project does not claim priority for the theta identities, the Potts jump formula or the algebraic independence theorem. The proposed contribution is the operational interpretation and the deductions for these three wire costs. Section 6 describes the formal boundary.
+This is a revised unrefereed preprint. It does not claim priority for the Potts jump formula, theta identities or the transcendence theorem; its contribution is the operational interpretation and common-inventory extension. The former Zenodo deposit was voluntarily withdrawn and is not a current distribution source.
 
-* [Blocks](lean/Blocks.lean) checks the asymptotic block estimate from explicit scalar spectral bounds and the estimate for each retained energy level.
-* [Envelope](lean/Envelope.lean) and [Pressure](lean/Pressure.lean) prove the separation argument, dual formula and interval at the chosen slope from stated counting, construction, mixing and strict convexity inputs.
-* [Duplication](lean/Duplication.lean) and [Main](lean/Main.lean) derive the rational normalisations, cubic and independence transfer from explicit system and theta hypotheses. The input structures are named LevelBounds, System and ThetaInputs.
-* [Uniqueness](lean/Uniqueness.lean) proves the ideal assertion from the cubic and the independence of the first pair. [ThreeTransitions](lean/ThreeTransitions.lean) combines these results in ThreeWidths.all_relations.
+## Contributions and AI assistance
 
-Lean does not formalise the tensor construction, the combinatorial proofs of the level bounds, strict convexity, the statistical mechanics, or the external analytic and transcendence theorems. The paper uses [OpenAI, Theorem 1.1](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026), [Vrana and Christandl, Theorem 1](https://arxiv.org/abs/1603.03964), [D’Alimonte, Corollary 1.2 in v2](https://arxiv.org/abs/2612.13690v2) and [Elsner, Kaneko and Tachiya, Theorem 1.1](https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/tachiya_theta.pdf). See the paper for the remaining references.
+The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement.
 
-## Reproduce
+## Licence
 
-In the repository root, run the finite counts and high precision comparisons using Python 3.11 or later with its standard library.
-
-~~~sh
-python3 -I -B checks.py
-~~~
-
-[Recorded results](checks.txt) include the exact free-box counts and the residuals for the theta, Lucas and arithmetic–geometric mean formulas. Finite computations alone cannot validate an infinite-volume identity.
-
-With Lean and Lake installed through elan, use the pinned toolchain and Mathlib revision.
-
-~~~sh
-cd lean
-lake update
-lake exe cache get
-lake build
-~~~
-
-The [verification log](verification.txt) records the direct Lean 4.28.0 run with the pinned Mathlib dependencies available locally. The order was Blocks, Pressure, Envelope, Duplication, Uniqueness, Main and ThreeTransitions. The printed axiom checks use only propositional extensionality, classical choice and quotient soundness. External assumptions are explicit parameters of the theorems.
-
-To compile the paper, run the following command from the repository root with Tectonic installed.
-
-~~~sh
-tectonic potts_wire_cost.tex
-~~~
-
-## Citation and licence
-
-Ali Reza Motavalli (2026), *Three phase transitions, one cubic: wire cost and latent heat in arithmetic tensor geometry*, v1, Zenodo. [doi:10.5281/zenodo.25511557](https://doi.org/10.5281/zenodo.25511557).
-
-© 2026 Ali Reza Motavalli. [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). External dependencies retain their own licences.
-
-OpenAI Codex assisted with the research, proof development, drafting, formalisation and checks.
+Copyright 2026 Ali Reza Motavalli. Creative Commons Attribution 4.0 International (CC BY 4.0). External dependencies retain their own licences.

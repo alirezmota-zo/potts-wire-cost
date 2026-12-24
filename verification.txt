@@ -1,27 +1,16 @@
-Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
-Mathlib revision: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
-Checking Blocks.lean
-'ATG.Blocks.log_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ATG.Blocks.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ATG.Blocks.variable_block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ATG.Blocks.retained_level_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Pressure.lean
-'Pressure.face_eq_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Pressure.width_eq_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Pressure.pressureCost_width' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Envelope.lean
-'LevelDuality.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LevelDuality.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LevelDuality.width_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Duplication.lean
-'Duplication.width_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Duplication.width_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Uniqueness.lean
-'Uniqueness.unique_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Main.lean
-'ThreeWidths.nome_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ThreeWidths.span_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ThreeWidths.cubic_and_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking ThreeTransitions.lean
-'ThreeWidths.all_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
-All seven modules checked.
+# Verification and scope
+
+Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, arm64 Darwin. Mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365. All 12 modules compiled afresh in an isolated directory with existing dependencies, warningAsError=true and -j1; each native leanchecker replay exited zero. Logs included. All printed axiom lists use only propext, Classical.choice, Quot.sound (or a subset). Original seven sources match the original verification archive. Round 2 replayed all twelve in a fresh isolated directory (see logs/closure.log, replay_exit=0). Primary OpenAI Arithmetic tensor geometry Theorem 1.1 and equation (1.1) were visually checked against page 3 of the published PDF and against the official repository TeX source: the multiplier is on the whole price difference, exactly as in this manuscript and Blocks.lean. Theorem 2.1 robust cut-rank estimate was also checked against the source. The manuscript explains explicitly the resulting division by 1-alpha-beta.
+
+New exact checked scope:
+- CommonRouting: integer capacity/routing with at most one unit of rounding slack, nominal optimal square inventory and singleton-cut lower including diagonal costs. Not the actual tensor maps.
+- CommonEntropyEnvelope: exact attained entropy envelope/dual from pressure and the actual least upper bound of feasible two-level entropies.
+- CommonStrictGap: compact attained level extrema and strict cost separation for every positive R given pressure support, bounded energy, and strict convexity.
+- CommonPhaseFace: exact supporting-line conditions and width from Mathlib one-sided derivatives.
+- CommonPhaseAssembly: attained entropy dual gives the common-cost envelope and exact argmax face.
+
+Theorems have explicit assumptions. Actual tensor routing and robust cut ranks, Vrana–Christandl asymptotic subrank, uniform overhead, finite counting/tiling and projection, pressure/phase transition, theta identities, and the input transcendence are paper proofs or external cited theorems, not claimed as kernel formalized. The branch-dependent general slope formula remains a paper proof. See manuscript Section 7.
+
+Finite numerical checks rerun with python3 -I -B checks.py: stdout matched checks.txt byte-for-byte. These checks do not replace the infinite-volume proofs.
+
+No software was installed for this revision. Source files and logs included; compiled .olean files are not distributed.

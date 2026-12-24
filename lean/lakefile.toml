@@ -1,5 +1,5 @@
 name = "three_transitions"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["ThreeTransitions"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 
 [[lean_lib]]
 name = "ThreeTransitions"
-roots = ["Blocks", "Pressure", "Envelope", "Duplication", "Uniqueness", "Main", "ThreeTransitions"]
+roots = ["Blocks", "Pressure", "Envelope", "Duplication", "Uniqueness", "Main", "ThreeTransitions", "CommonRouting", "CommonEntropyEnvelope", "CommonStrictGap", "CommonPhaseFace", "CommonPhaseAssembly"]

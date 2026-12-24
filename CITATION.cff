@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If citing this research, please cite the current preprint and use its verification scope."
+title: "Three phase transitions, one cubic: Wire cost and latent heat in arithmetic tensor geometry"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-24
+license: CC-BY-4.0
+url: "https://github.com/alirezmota-zo/potts-wire-cost"
+preferred-citation:
+  type: unpublished
+  title: "Three phase transitions, one cubic: Wire cost and latent heat in arithmetic tensor geometry"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/potts-wire-cost/blob/main/potts_wire_cost.pdf"
